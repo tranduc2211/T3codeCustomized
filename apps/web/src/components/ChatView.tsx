@@ -2,6 +2,8 @@ import { m } from "../i18n/messages";
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { useGT, useMessages } from "gt-react";
 import { ChildThreadApprovals } from "./chat/ChildThreadApprovals";
+import { ClaudeCacheBar } from "./chat/ClaudeCacheBar";
+import { ClaudeUsageBar } from "./chat/ClaudeUsageBar";
 import { draftSupportedRuntimeModes } from "./chat/runtimeModeConfig";
 import { workspaceAreaProps } from "../lib/workspaceFocus";
 import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
@@ -3587,6 +3589,10 @@ export default function ChatView(props: ChatViewProps) {
             ) : null}
             {!rightPanelControlsAtRoot && !rightPanelControlsInPanel ? panelLayoutControls : null}
             {inlineRightPanelOwnsTitleBar ? threadPanelHeaderControl : null}
+            <ClaudeUsageBar
+              environmentId={activeThread.environmentId}
+              provider={activeProviderStatus}
+            />
             <ChatHeader
               activeThreadEnvironmentId={activeThread.environmentId}
               activeThreadId={activeThread.id}
@@ -3819,6 +3825,17 @@ export default function ChatView(props: ChatViewProps) {
                     }
                   >
                     <ChildThreadApprovals threadRef={activeThreadRef} />
+                    <ClaudeCacheBar
+                      environmentId={activeThread.environmentId}
+                      threadKey={routeThreadKey}
+                      driver={activeProviderThread?.driver ?? activeProviderStatus?.driver ?? null}
+                      providerInstanceId={
+                        activeProviderThread?.providerInstanceId ?? activeProviderInstanceId
+                      }
+                      sessionId={activeProviderThread?.nativeThreadRef?.nativeId ?? null}
+                      selectedModel={activeUsageModel}
+                      maxContextTokens={activeContextWindow?.maxTokens ?? null}
+                    />
                     <div className="relative">
                       <ComposerSurface.Shell contextRow={showComposerContextStrip}>
                         <ComposerSurface.Host

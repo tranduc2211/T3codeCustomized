@@ -412,6 +412,7 @@ import {
   ProviderConsumeResetCreditResult,
 } from "./providerUsageLimits.ts";
 import { UsagePricing, UsageReadError, UsageSummary, UsageSummaryInput } from "./usage.ts";
+import { ClaudeCacheStatus, ClaudeCacheStatusInput } from "./claudeCache.ts";
 import {
   StorageCleanupReport,
   DatabaseReclaimError,
@@ -637,6 +638,7 @@ export const WS_METHODS = {
   serverReportClientActivity: "server.reportClientActivity",
   serverGetUsageSummary: "server.getUsageSummary",
   serverRefreshUsageRates: "server.refreshUsageRates",
+  serverGetClaudeCacheStatus: "server.getClaudeCacheStatus",
 
   workflowsSubscribe: "workflows.subscribe",
   workflowsCounts: "workflows.counts",
@@ -1185,6 +1187,12 @@ const WsServerGetUsageSummaryRpc = Rpc.make(WS_METHODS.serverGetUsageSummary, {
 const WsServerRefreshUsageRatesRpc = Rpc.make(WS_METHODS.serverRefreshUsageRates, {
   payload: Schema.Struct({}),
   success: UsagePricing,
+  error: EnvironmentAuthorizationError,
+});
+
+const WsServerGetClaudeCacheStatusRpc = Rpc.make(WS_METHODS.serverGetClaudeCacheStatus, {
+  payload: ClaudeCacheStatusInput,
+  success: ClaudeCacheStatus,
   error: EnvironmentAuthorizationError,
 });
 
@@ -2556,6 +2564,7 @@ export const WsRpcGroup = RpcGroup.make(
   WsServerPrepareTriageRpc,
   WsServerGetUsageSummaryRpc,
   WsServerRefreshUsageRatesRpc,
+  WsServerGetClaudeCacheStatusRpc,
   WsServerSignalProcessRpc,
   WsWorkflowsSubscribeRpc,
   WsWorkflowsCountsRpc,

@@ -1648,6 +1648,13 @@ export function createServerEnvironmentAtoms<R, E>(
       refreshIntervalMs: 5_000,
       idleTtlMs: 0,
     }),
+    claudeCacheStatus: createEnvironmentRpcQueryAtomFamily(runtime, {
+      label: "environment-data:server:claude-cache-status",
+      tag: WS_METHODS.serverGetClaudeCacheStatus,
+      staleTimeMs: 10_000,
+      refreshIntervalMs: 15_000,
+      idleTtlMs: 0,
+    }),
     scheduledTaskWebhookDeliveries: createEnvironmentRpcQueryAtomFamily(runtime, {
       label: "environment-data:server:scheduled-task:webhook-deliveries",
       tag: WS_METHODS.scheduledTasksListWebhookDeliveries,
