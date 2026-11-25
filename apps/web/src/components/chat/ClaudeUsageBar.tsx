@@ -38,6 +38,13 @@ export const TONE_TEXT: Record<BarTone, string> = {
   red: "text-destructive",
 };
 
+const TONE_FILL: Record<BarTone, string> = {
+  green: "bg-success",
+  yellow: "bg-warning",
+  orange: "bg-claude-usage",
+  red: "bg-destructive",
+};
+
 type RefreshNotice = { readonly kind: "updated" | "blocked"; readonly at: number };
 
 function refreshedLimits(result: unknown, instanceId: string) {
@@ -164,14 +171,22 @@ function ClaudeUsageBarContent({
         render={<div />}
         className="pointer-events-auto fixed top-[var(--workspace-controls-top,0.375rem)] left-1/2 z-40 flex h-6 -translate-x-1/2 items-center gap-3 rounded-full border border-border/70 bg-popover/95 px-3 text-xs tabular-nums shadow-sm [-webkit-app-region:no-drag]"
       >
+        <span className="font-medium text-claude-usage">✻ Claude</span>
         {windows.map(({ label, window }) => {
           const percent = Math.round(window!.usedPercent);
+          const tone = usageTone(percent);
           const resetsAt = window!.resetsAt ? Date.parse(window!.resetsAt) : Number.NaN;
           const countdown = formatResetCountdown(resetsAt - now);
           return (
-            <span key={label} className="flex items-center gap-1">
+            <span key={label} className="flex items-center gap-1.5">
               <span className="text-muted-foreground">{label}</span>
-              <span className={cn("font-medium", TONE_TEXT[usageTone(percent)])}>{percent}%</span>
+              <span className="h-2 w-[90px] overflow-hidden rounded-full bg-muted">
+                <span
+                  className={cn("block h-full rounded-full", TONE_FILL[tone])}
+                  style={{ width: `${Math.min(100, Math.max(0, percent))}%` }}
+                />
+              </span>
+              <span className={cn("font-medium", TONE_TEXT[tone])}>{percent}%</span>
               {countdown ? <span className="text-muted-foreground">{countdown}</span> : null}
             </span>
           );
